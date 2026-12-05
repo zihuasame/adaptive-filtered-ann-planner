@@ -4,6 +4,12 @@ Java 过滤向量检索规划器，基于 JVector 在精确扫描与 ANN 路径�
 
 过滤条件会改变向量检索的成本：ANN 后过滤可能返回不足，扩大候选池会增加搜索开销，原生过滤也可能遍历大量节点。本项目根据目标 Recall、过滤位图和历史性能数据选择执行路径，并返回选择理由。
 
+## 为什么要切换检索策略？
+
+![V0.3 实测：宽随机过滤选择原生过滤 ANN，窄随机过滤选择精确扫描](adaptive-planner/docs/v0.3-performance/planner-strategy-cards.png)
+
+在这两个 V0.3 实测场景中，宽过滤选原生过滤 ANN，窄过滤只需对少量匹配向量做精确扫描。图中的 P99 来自固定策略的端到端测量，不是 Planner 自身的延迟；[完整报告](adaptive-planner/docs/v0.3-performance/performance-report.md)包含八种过滤条件和混合负载结果。
+
 ## 功能
 
 - **四种检索路径**：精确扫描 E、Top-10 后过滤 P、扩大候选池 O、原生过滤 N。
